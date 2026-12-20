@@ -310,7 +310,7 @@ export const notification_manager = {
     if (details === undefined) return;
     // A one-shot moves; a repeating reminder keeps its rule and spawns a
     // one-shot copy instead (cancelling it would kill the recurrence).
-    if (reminder !== null && reminder.repeat === null) await notification_manager.cancel(id);
+    if (reminder?.repeat === null) await notification_manager.cancel(id);
     const date_time = new Date(Date.now() + minutes * 60000);
     await notification_manager.schedule(date_time, details, reminder?.timezone);
   },
@@ -363,7 +363,7 @@ export const notification_manager = {
       // A one-shot is replaced by its snoozed copy; a repeating reminder keeps
       // its rule and the copy just joins it (cancelling would kill the
       // recurrence) — same split as snooze().
-      if (source !== null && source.repeat === null) await DB.remove(entry.sourceId);
+      if (source?.repeat === null) await DB.remove(entry.sourceId);
       // Keyed on the id the receiver actually armed, so the row and the alarm
       // agree and a re-run of a partially applied drain is a no-op.
       await DB.insert(entry.newId, entry.details, entry.fireAt, source?.timezone);
