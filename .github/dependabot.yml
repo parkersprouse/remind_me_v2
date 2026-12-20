@@ -26,6 +26,11 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # The JS bindings must stay on the version the vendored native plugin
+      # (src-tauri/vendored/tauri-plugin-notification, 2.3.3) was cut from —
+      # same reason as the cargo ignore below. Bump both together, by hand.
+      - dependency-name: '@tauri-apps/plugin-notification'
 
   - package-ecosystem: cargo
     directory: /src-tauri
