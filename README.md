@@ -1,9 +1,13 @@
 # Remind Me!
 
-Remind Me! is an app to help you quickly and easily set reminders to make sure you always
-remember what you need to.
+Remind Me! is an app to help you quickly and easily set reminders.
 
-It currently targets **Android only** — there is no desktop or browser build.
+It currently targets **Android only** — there is no iOS, desktop, or browser build.  
+(the focus on Android is only because that's what I needed it for - I'm not opposed to making other builds available)
+
+## Download
+
+[Download the latest version from the repo's releases](https://github.com/parkersprouse/remind_me_v2/releases/latest)
 
 ## Stack
 
@@ -22,12 +26,14 @@ It currently targets **Android only** — there is no desktop or browser build.
 
 </div>
 
-## Behavior notes
+## Features
 
 - Reminders are scheduled through the Android OS notification system (`Schedule.at`),
-  including snooze action buttons, so they fire whether or not the app is running.
+  including snooze actions with customizable durations, so they fire whether or not the app is running.
   Reminders survive device reboot.
 - Reminders can be set to repeat (daily/weekly/custom interval, chained from the prior fire time).
+- Reminders can be created via voice input (e.g. "set a reminder in 15 minutes to take the chicken out" or "set a reminder at 4 PM to call mom" etc.)
+  - Voice input uses Android's OS-native speech-input capture and then parses the resulting text with [chrono-node](https://github.com/wanasit/chrono) to extract the date/time.
 - Reminders can be created from outside the app: a `remindme://create` deep link, the
   Android share sheet, a long-press launcher shortcut, a home-screen widget, or a
   broadcast that creates one with no UI at all (see [Automation](#automation)).
@@ -43,6 +49,7 @@ It currently targets **Android only** — there is no desktop or browser build.
   (e.g. when moving to a new device).
 - The reminders database (`reminders.db`) and settings (`settings.json`) live in the
   app's private Android data directory.
+- **_The application runs entirely offline and has no network capabilities at all, including for things like telemetry and serving updates._**
 
 ## Automation
 
