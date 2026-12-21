@@ -15,14 +15,15 @@ It currently targets **Android only** — there is no iOS, desktop, or browser b
 
 | <div align="center">Concern</div> | <div align="center">Tech</div> |
 |---:|:---|
-| UI | Vue 3 + TypeScript (Vite) |
-| State | Pinia |
-| Reminder storage | `tauri-plugin-sql` (SQLite) |
-| Settings | `tauri-plugin-store` (`settings.json`) |
-| Notifications | `tauri-plugin-notification` (vendored, patched) |
+| UI | [Vue 3](https://vuejs.org/) + [TypeScript](https://www.typescriptlang.org/) ([Vite](https://vite.dev/)) |
+| Framework | [Tauri v2](https://tauri.app) |
+| State | [Pinia](https://pinia.vuejs.org/) |
+| Reminder storage | [`tauri-plugin-sql`](https://v2.tauri.app/plugin/sql/) (SQLite) |
+| Settings | [`tauri-plugin-store`](https://v2.tauri.app/plugin/store/) (`settings.json`) |
+| Notifications | [`tauri-plugin-notification`](https://v2.tauri.app/plugin/notification/) (vendored, patched) |
 | Permissions | notification plugin, read natively |
-| Theming | dynamic M3 palette generated from a seed color |
-| Fonts | Inter Display (bundled) |
+| Theming | [Material 3](https://m3.material.io/) |
+| Fonts | [Inter Display](https://rsms.me/inter/) (bundled) |
 
 </div>
 
