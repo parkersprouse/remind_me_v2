@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@tauri-apps/cli": "^2",
     "@types/node": "^24.13.3",
     "@typescript-eslint/parser": "^8.72.1",
